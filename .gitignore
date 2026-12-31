@@ -4,9 +4,12 @@ __pycache__/
 *$py.class
 .python-version
 .idea/
-
+yolo26n-seg.pt
+yolo26n.pt
 # C extensions
 *.so
+
+test.jpg
 
 # Distribution / packaging
 .Python
