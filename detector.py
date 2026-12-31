@@ -18,15 +18,21 @@ class VehicleDetector:
 
     def detect(self, frame):
 
-        result = self.model(
+        result = self.model.track(
             frame,
+            persist=True,
+            tracker="bytetrack.yaml",
             classes=self.car_ids,
             conf=self.confidence,
             retina_masks=True,
             verbose=False
         )[0]
 
-        annotated_frame = result.plot()
+        annotated_frame = result.plot(
+            boxes=False,
+            labels=False,
+            masks=True
+        )
         car_crops = []
 
         if result.masks is None:
@@ -64,6 +70,10 @@ class VehicleDetector:
             )
 
             car_crops.append({
+                "track_id": (
+                    int(box.id.item())
+                    if box.id is not None else None
+                ),
                 "bbox": (x1, y1, x2, y2),
                 "confidence": box.conf.item(),
                 "crop": crop,
